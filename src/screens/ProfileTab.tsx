@@ -35,7 +35,7 @@ type RootStackParamList = {
 
 function ProfileTab(): React.JSX.Element {
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
-  
+
   const [morningTime, setMorningTime] = useState<[number, number]>([7, 0]);
   const [eveningTime, setEveningTime] = useState<[number, number]>([20, 0]);
   const [showMorningPicker, setShowMorningPicker] = useState(false);
@@ -65,7 +65,7 @@ function ProfileTab(): React.JSX.Element {
   const handleTogglePrayerAlert = useCallback(async (value: boolean): Promise<void> => {
     setPrayerAlertEnabled(value);
     await AsyncStorage.setItem('prayerAlertEnabled', value ? 'true' : 'false');
-    
+
     if (value) {
       // Show welcome message on first enable
       const messageShown = await AsyncStorage.getItem('prayerAlertMessageShown');
@@ -84,7 +84,7 @@ function ProfileTab(): React.JSX.Element {
         const prayerAlertEnabledStr = await AsyncStorage.getItem('prayerAlertEnabled');
         const userNameStr = await AsyncStorage.getItem('userName');
         const userAvatarStr = await AsyncStorage.getItem('userAvatar');
-        
+
         if (morningTimeStr) {
           setMorningTime(JSON.parse(morningTimeStr));
         }
@@ -105,7 +105,7 @@ function ProfileTab(): React.JSX.Element {
         console.error('Error loading notification times:', error);
       }
     };
-    
+
     loadTimes();
   }, []);
 
@@ -201,10 +201,10 @@ function ProfileTab(): React.JSX.Element {
   };
 
   const handleOpenWebsite = (): void => {
-    Linking.openURL('https://peaceprojection.netlify.app').catch(() => {});
+    Linking.openURL('https://peaceprojection.netlify.app').catch(() => { });
   };
-   const handleOpenforms = (): void => {
-    Linking.openURL('https://docs.google.com/forms/d/e/1FAIpQLSda4VU3a3yVoGxYe9rQWdYvyrggnwCW_rtnq6S6HCbqNkb-3w/viewform?usp=publish-editor').catch(() => {});
+  const handleOpenforms = (): void => {
+    Linking.openURL('https://docs.google.com/forms/d/e/1FAIpQLSda4VU3a3yVoGxYe9rQWdYvyrggnwCW_rtnq6S6HCbqNkb-3w/viewform?usp=publish-editor').catch(() => { });
   };
 
   const handleResetProfile = async (): Promise<void> => {
@@ -235,7 +235,7 @@ function ProfileTab(): React.JSX.Element {
   };
 
   const handleOpenLink = (url: string): void => {
-    Linking.openURL(url).catch(() => {});
+    Linking.openURL(url).catch(() => { });
   };
 
   const handleMorningTimePicker = (): void => {
@@ -626,16 +626,15 @@ function ProfileTab(): React.JSX.Element {
 
           <View style={styles.card}>
             <Text style={styles.cardLabel}>Version</Text>
-            <Text style={styles.cardText}>1.02</Text>
+            <Text style={styles.cardText}>beta</Text>
           </View>
 
           <View style={styles.card}>
             <Text style={styles.cardLabel}>Mission</Text>
             <Text style={styles.cardText}>
-              Taqwa is a Peace Projection initiative to help Muslims worldwide identify and overcome
-              the culturalized sins of the modern world. Through self-awareness, tracking, and community support, we aim to empower you to break free from distractions and return to what truly matters. And we truly apriciate every review and feedback if you have any, it helps us a lot to keep improving the app and adding more features that you want in the future. 
-              You can reach us by joining our discord server or visiting our website (links below) or by sending us an email at: peaceprojectioninfo@gmail.com
-
+              A Mission to educate muslim minds and muslim youths <br />
+              This is a project by PeaceProjection, Which is built because a few teenagers who were struggling just like you decided to fight back and create a resistance organization against the evil of this world. We never wanted anything in return nor will ever want.
+              We believe that Allah Almighty is enough for us.
             </Text>
           </View>
 
@@ -678,77 +677,77 @@ function ProfileTab(): React.JSX.Element {
             <Text style={styles.sectionTitle}>Notifications</Text>
 
             {enabledFeatures.includes('Morning intention reminder') && (
-            <View style={styles.notificationCard}>
-              <View style={styles.notificationRow}>
-                <View style={styles.notificationText}>
-                <Text style={[styles.notificationLabel, { color: '#f0e6c8' }]}>Morning Intention Reminder</Text>
-                  <Text style={styles.notificationSub}>Set your daily intention</Text>
+              <View style={styles.notificationCard}>
+                <View style={styles.notificationRow}>
+                  <View style={styles.notificationText}>
+                    <Text style={[styles.notificationLabel, { color: '#f0e6c8' }]}>Morning Intention Reminder</Text>
+                    <Text style={styles.notificationSub}>Set your daily intention</Text>
+                  </View>
+                  <Switch
+                    value={morningReminderEnabled}
+                    onValueChange={toggleMorningReminder}
+                    trackColor={{ false: '#141407', true: 'rgba(45,106,79,0.15)' }}
+                    thumbColor={morningReminderEnabled ? '#2d6a4f' : '#8a7d5a'}
+                  />
                 </View>
-                <Switch
-                  value={morningReminderEnabled}
-                  onValueChange={toggleMorningReminder}
-                  trackColor={{ false: '#141407', true: 'rgba(45,106,79,0.15)' }}
-                  thumbColor={morningReminderEnabled ? '#2d6a4f' : '#8a7d5a'}
-                />
+                <TouchableOpacity
+                  style={styles.timePickerButton}
+                  onPress={handleMorningTimePicker}
+                  activeOpacity={0.8}
+                >
+                  <Text style={[styles.timePickerText, { color: '#2d6a4f' }]}>
+                    {morningTime[0].toString().padStart(2, '0')}:{morningTime[1].toString().padStart(2, '0')} AM
+                  </Text>
+                </TouchableOpacity>
+
+                {showMorningPicker && (
+                  <DateTimePicker
+                    value={new Date(2024, 0, 1, morningTime[0], morningTime[1])}
+                    mode="time"
+                    is24Hour={false}
+                    display="default"
+                    onChange={handleMorningTimeChange}
+                  />
+                )}
               </View>
-              <TouchableOpacity
-                style={styles.timePickerButton}
-                onPress={handleMorningTimePicker}
-                activeOpacity={0.8}
-              >
-                <Text style={[styles.timePickerText, { color: '#2d6a4f' }]}>
-                  {morningTime[0].toString().padStart(2, '0')}:{morningTime[1].toString().padStart(2, '0')} AM
-                </Text>
-              </TouchableOpacity>
+            )}
 
-              {showMorningPicker && (
-                <DateTimePicker
-                  value={new Date(2024, 0, 1, morningTime[0], morningTime[1])}
-                  mode="time"
-                  is24Hour={false}
-                  display="default"
-                  onChange={handleMorningTimeChange}
-                />
-              )}
-            </View>
-          )}
-
-          {enabledFeatures.includes('Evening report reminder') && (
-            <View style={styles.notificationCard}>
-              <View style={styles.notificationRow}>
-                <View style={styles.notificationText}>
-                  <Text style={[styles.notificationLabel, { color: '#f0e6c8' }]}>Evening Report Reminder</Text>
-                  <Text style={styles.notificationSub}>Submit your daily report</Text>
+            {enabledFeatures.includes('Evening report reminder') && (
+              <View style={styles.notificationCard}>
+                <View style={styles.notificationRow}>
+                  <View style={styles.notificationText}>
+                    <Text style={[styles.notificationLabel, { color: '#f0e6c8' }]}>Evening Report Reminder</Text>
+                    <Text style={styles.notificationSub}>Submit your daily report</Text>
+                  </View>
+                  <Switch
+                    value={eveningReminderEnabled}
+                    onValueChange={toggleEveningReminder}
+                    trackColor={{ false: '#141407', true: 'rgba(45,106,79,0.15)' }}
+                    thumbColor={eveningReminderEnabled ? '#2d6a4f' : '#8a7d5a'}
+                  />
                 </View>
-                <Switch
-                  value={eveningReminderEnabled}
-                  onValueChange={toggleEveningReminder}
-                  trackColor={{ false: '#141407', true: 'rgba(45,106,79,0.15)' }}
-                  thumbColor={eveningReminderEnabled ? '#2d6a4f' : '#8a7d5a'}
-                />
-              </View>
-              <TouchableOpacity
-                style={styles.timePickerButton}
-                onPress={handleEveningTimePicker}
-                activeOpacity={0.8}
-              >
-                <Text style={[styles.timePickerText, { color: '#2d6a4f' }]}>
-                  {eveningTime[0] > 12 ? eveningTime[0] - 12 : eveningTime[0]}:{eveningTime[1].toString().padStart(2, '0')} {eveningTime[0] >= 12 ? 'PM' : 'AM'}
-                </Text>
-              </TouchableOpacity>
+                <TouchableOpacity
+                  style={styles.timePickerButton}
+                  onPress={handleEveningTimePicker}
+                  activeOpacity={0.8}
+                >
+                  <Text style={[styles.timePickerText, { color: '#2d6a4f' }]}>
+                    {eveningTime[0] > 12 ? eveningTime[0] - 12 : eveningTime[0]}:{eveningTime[1].toString().padStart(2, '0')} {eveningTime[0] >= 12 ? 'PM' : 'AM'}
+                  </Text>
+                </TouchableOpacity>
 
-              {showEveningPicker && (
-                <DateTimePicker
-                  value={new Date(2024, 0, 1, eveningTime[0], eveningTime[1])}
-                  mode="time"
-                  is24Hour={false}
-                  display="default"
-                  onChange={handleEveningTimeChange}
-                />
-              )}
-            </View>
-          )}
-        </View>
+                {showEveningPicker && (
+                  <DateTimePicker
+                    value={new Date(2024, 0, 1, eveningTime[0], eveningTime[1])}
+                    mode="time"
+                    is24Hour={false}
+                    display="default"
+                    onChange={handleEveningTimeChange}
+                  />
+                )}
+              </View>
+            )}
+          </View>
         )}
 
         {/* Prayer Time Alert */}
