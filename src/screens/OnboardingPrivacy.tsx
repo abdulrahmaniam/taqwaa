@@ -6,6 +6,7 @@ import {
     StyleSheet,
     SafeAreaView,
     ScrollView,
+    Linking,
 } from 'react-native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -42,6 +43,7 @@ export default function OnboardingPrivacy({ navigation }: Props): React.JSX.Elem
 
     const styles = StyleSheet.create({
         container: {
+            paddingTop: 35,
             flex: 1,
             backgroundColor: '#0a0a0a',
         },
@@ -51,6 +53,7 @@ export default function OnboardingPrivacy({ navigation }: Props): React.JSX.Elem
             paddingBottom: spacing.xl,
         },
         title: {
+            
             fontSize: 28,
             fontWeight: 'bold',
             color: '#f0e6c8',
@@ -91,6 +94,10 @@ export default function OnboardingPrivacy({ navigation }: Props): React.JSX.Elem
         },
     });
 
+    const handleOpenLink = (url: string): void => {
+      Linking.openURL(url).catch(() => {});
+    };
+
     return (
         <SafeAreaView style={styles.container}>
             <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
@@ -130,16 +137,6 @@ export default function OnboardingPrivacy({ navigation }: Props): React.JSX.Elem
                     </Text>
                 </View>
 
-                <View style={styles.section}>
-                    <Text style={styles.sectionTitle}>Contact Us</Text>
-                    <Text style={styles.sectionText}>
-                        Taqwa is a project by Peace Projection. For questions or concerns, visit our website at peaceprojection.netlify.app or join our Discord community.
-
-                    </Text>
-                    <Text style={styles.sectionText}>
-                        Email us at: peaceprojectioninfo@gmail.com
-                    </Text>
-                </View>
             </ScrollView>
 
             <View style={styles.footer}>

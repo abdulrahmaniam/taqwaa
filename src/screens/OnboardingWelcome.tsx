@@ -146,10 +146,10 @@ export default function OnboardingWelcome({ navigation }: Props): React.JSX.Elem
 
           <TouchableOpacity
             style={styles.link}
-            onPress={() => handleOpenLink('https://discord.gg/aQFQ8wx2a6')}
+            onPress={() => handleOpenLink('https://instagram.com/peace_projection')}
             activeOpacity={0.8}
             >
-            <Text style={styles.linkText}>Join our Discord</Text>
+            <Text style={styles.linkText}>Follow Us on Social Media</Text>
           </TouchableOpacity>
         </View>
 

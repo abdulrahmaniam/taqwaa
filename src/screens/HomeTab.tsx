@@ -390,6 +390,7 @@ export default memo(function HomeTab(): React.JSX.Element {
 
  const styles = StyleSheet.create({
   container: {
+     paddingTop: 35,
     flex: 1,
     backgroundColor: '#0a0a0a',
   },

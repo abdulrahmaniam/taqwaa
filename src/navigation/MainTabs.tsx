@@ -23,15 +23,15 @@ const Tab = createBottomTabNavigator<MainTabParamList>();
 export default function MainTabs({ navigation }: Props): React.JSX.Element {
   const styles = StyleSheet.create({
     tabBar: {
-      backgroundColor: '#0f0f0f',
+      backgroundColor: '#040303',
       borderTopWidth: 1,
       borderTopColor: '#1e1c12',
       height: 62,
       paddingBottom: 8,
-      paddingTop: 6,
+      paddingTop: 2,
     },
     tabIcon: {
-      fontSize: 16,
+      fontSize: 6,
       color: '#5a5040',
     },
     tabIconActive: {
@@ -66,7 +66,7 @@ export default function MainTabs({ navigation }: Props): React.JSX.Element {
                     ? 'person-outline'
                     : 'play-outline';
 
-          return <Icon name={name} size={24} color={color} />;
+          return <Icon name={name} size={15} color={color} />;
         },
         tabBarLabel: ({ focused }) => (
           <Text style={[styles.tabLabel, focused && styles.tabLabelActive]}>

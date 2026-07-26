@@ -253,7 +253,7 @@ export default function OnboardingReasons({ navigation }: Props): React.JSX.Elem
           <Text style={styles.noteLabel}>Anything else you want to tell yourself? (optional)</Text>
           <TextInput
             style={styles.noteInput}
-            placeholder="A personal note for yourself..."
+            placeholder="Your information doesn't leave your device. This is just for you."
             placeholderTextColor={'#8a7d5a'}
             value={personalNote}
             onChangeText={setPersonalNote}

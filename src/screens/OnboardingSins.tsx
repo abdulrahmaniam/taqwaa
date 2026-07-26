@@ -28,8 +28,8 @@ interface Props {
 }
 
 const SIN_OPTIONS: SinType[] = [
-  'Pornography',
   'Doom scrolling',
+  'Pornography / explicit content',
   'Haram music',
   'Haram relationships',
   'Wasting time in general',
@@ -267,7 +267,7 @@ export default function OnboardingSins({ navigation, route }: Props): React.JSX.
       <View style={styles.footer}>
         <View style={styles.confirmationBox}>
           <Text style={styles.confirmationText}>
-            🌙 Your profile is set. No data leaves your device. Everything you share here is between
+             Your profile is local. No data leaves your device. Everything you share here is between
             you and Allah.
           </Text>
         </View>
